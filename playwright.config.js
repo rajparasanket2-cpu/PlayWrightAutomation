@@ -14,6 +14,7 @@ const config = ({
   expect: {
     timeout: 5000 // Expect - Assertion Timeouts
   },
+
   reporter: 'html',
   use: {
     browserName: 'chromium',
@@ -21,7 +22,7 @@ const config = ({
     actionTimeout: 10 * 1000,
     navigationTimeout: 30 * 1000,
     screenshot: 'on',
-    trace: 'on', //off, on
+    trace: 'retain-on-failure', //off, on
     //chromium for Chrome, firefox, webkit for Safari
 
 

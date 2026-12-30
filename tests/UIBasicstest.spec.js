@@ -96,25 +96,37 @@ test("Child Windows Handling", async ({ browser }) => {
 
 });
 
-test("User Registration", async ({ page }) => {
+test("New User Registration", async ({ page }) => {
     await page.goto("https://rahulshettyacademy.com/client");
+
     const registerBtn = page.locator("a.text-reset");
     const firstName = page.locator("input#firstName");
     const lastName = page.locator("input#lastName");
     const email = page.locator("input#userEmail");
     const phoneNumber = page.locator("input#userMobile");
-    const occupation = page.locator("[formcontrolname='occupation'] option[value='3: Engineer']");
-    const gender = page.locator("[formcontrolname='gender']");
+    const occupation = page.locator("select[formcontrolname='occupation']");
+    const gender = page.locator("input[value='Male']");
     const password = page.locator("input#userPassword");
     const confirmPassword = page.locator("input#confirmPassword");
+    const ageCheckbox = page.locator("input[type='checkbox']");
+    const submitBtn = page.locator("input#login");
+    const successMessage = page.locator("h1.headcolor");
 
+    // A unique email on every run, so the user is always new
+    const userEmail = `test.user.${Date.now()}@example.com`;
+    console.log(`New user email: ${userEmail}`);
+    
     await registerBtn.click();
-    await firstName.fill("Raj");
-    await lastName.fill("Patel");
-    await email.fill("raj.patel@example.com");
+    await firstName.fill("Test");
+    await lastName.fill("User");
+    await email.fill(userEmail);
     await phoneNumber.fill("1234567890");
-    await occupation.selectOption("Engineer");
-    await gender.first().click();
+    await occupation.selectOption({ label: "Engineer" });
+    await gender.check();
     await password.fill("Learning@830$3mK2");
     await confirmPassword.fill("Learning@830$3mK2");
+    await ageCheckbox.check();
+    await submitBtn.click();
+
+    await expect(successMessage).toHaveText("Account Created Successfully");
 });
