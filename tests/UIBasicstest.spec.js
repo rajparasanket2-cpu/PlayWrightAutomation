@@ -123,8 +123,8 @@ test("New User Registration", async ({ page }) => {
     await phoneNumber.fill("1234567890");
     await occupation.selectOption({ label: "Engineer" });
     await gender.check();
-    await password.fill("Learning@830$3mK2");
-    await confirmPassword.fill("Learning@830$3mK2");
+    await password.fill("Test1234@");
+    await confirmPassword.fill("Test1234@");
     await ageCheckbox.check();
     await submitBtn.click();
 
